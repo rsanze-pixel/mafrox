@@ -2093,9 +2093,9 @@ html.intro-activa body{overflow:hidden;}
         <div class="panel panel--activo" role="tabpanel" id="panel-certif" aria-labelledby="tab-certif"
              style="--respaldo:linear-gradient(150deg,#3f5e34 0%,#16200f 100%)">
           <ul class="panel__fotos" hidden>
-            <li data-img="images/certif-haccp.jpg">HACCP · control de peligros en cada etapa del proceso</li>
-            <li data-img="images/certif-iso.jpg">ISO 9001 · gestión de calidad y mejora continua</li>
-            <li data-img="images/certif-senasa.jpg">SENASA · trazabilidad sanitaria desde el campo</li>
+            <li data-img="images/certif-haccp.jpg?v=30nov" data-pos="100% 0%">HACCP · control de peligros en cada etapa del proceso</li>
+            <li data-img="images/certif-iso.jpg?v=30nov" data-pos="100% 0%">ISO 9001 · gestión de calidad y mejora continua</li>
+            <li data-img="images/certif-senasa.jpg?v=30nov" data-pos="100% 0%">SENASA · trazabilidad sanitaria desde el campo</li>
           </ul>
           <div class="panel__pista"></div>
           <div class="panel__velo" aria-hidden="true"></div>
@@ -3193,6 +3193,9 @@ document.querySelectorAll('.leer-btn').forEach(function(btn){
     var capas = lis.map(function(li,i){
       var d=document.createElement('div'); d.className='panel__capa';
       d.style.backgroundImage='url("'+li.dataset.img+'")';
+      // data-pos (opcional) = qué parte de la foto se mantiene visible al recortar,
+      // ej. "100% 0%" = esquina superior derecha (donde va el logo de la certificación)
+      if(li.dataset.pos) d.style.backgroundPosition=li.dataset.pos;
       if(i===0) d.classList.add('activa');
       pista.appendChild(d); return d;
     });
