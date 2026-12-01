@@ -729,7 +729,8 @@
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(ent){
         enPantalla = ent[0].isIntersecting;
-        if(enPantalla){ try{ var pv = video.play(); if(pv && pv.catch) pv.catch(function(){}); }catch(e){} }
+        /* al volver a la pantalla sigue el video, salvo que ya haya terminado (se reproduce una sola vez) */
+        if(enPantalla && !video.ended){ try{ var pv = video.play(); if(pv && pv.catch) pv.catch(function(){}); }catch(e){} }
         else { try{ video.pause(); }catch(e){} }
       }).observe(sec);
     }

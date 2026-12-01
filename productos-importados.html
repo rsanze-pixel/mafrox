@@ -140,8 +140,8 @@
      ═══ TITULAR ═══ data-es / data-en de .apple__titular
        La barra | separa las dos líneas del titular.
      ═══ VIDEO ═══ images/importados-intro.mp4 (camión MAFROX en carretera · 1280x720 · 2,3 s · 1 MB · sin audio · H.264)
-       Se repite en bucle sin fin (atributo "loop"); el final se funde con el
-       inicio para que el salto no se note.
+       Se reproduce UNA sola vez y se queda quieto en el último cuadro.
+       (Para que se repita sin fin, agrega la palabra loop dentro de <video>.)
        Foto de respaldo: images/importados-intro-poster.jpg
      ═══ AUTOMÁTICO ═══ el efecto corre solo: 1 s de video y luego el zoom
        hasta el titular y la frase. Tiempos en mafrox-lineas.js → "MODO AUTOMÁTICO".
@@ -149,7 +149,7 @@
      ============================================================ -->
 <section class="apple" id="apple" data-oscuro="1">
   <div class="apple__escena">
-    <video muted loop playsinline autoplay preload="auto" poster="images/importados-intro-poster.jpg?v=01dic-c" aria-hidden="true">
+    <video muted playsinline autoplay preload="auto" poster="images/importados-intro-poster.jpg?v=01dic-c" aria-hidden="true">
       <source src="images/importados-intro.mp4?v=01dic-c" type="video/mp4">
     </video>
     <canvas aria-hidden="true"></canvas>
@@ -281,7 +281,7 @@
 </footer>
 
 <!-- Efectos de las páginas de líneas + idioma, formulario y WhatsApp -->
-<script src="mafrox-lineas.js?v=27nov-b"></script>
+<script src="mafrox-lineas.js?v=01dic"></script>
 <script src="mafrox-extras.js?v=27nov-b"></script>
 </body>
 </html>
