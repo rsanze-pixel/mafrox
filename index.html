@@ -1560,8 +1560,9 @@ html.intro-activa body{overflow:hidden;}
 <body>
 <!-- ============================================================
      INTRO (primera visita) · video de Oxapampa dentro del logo
-     Videos: images/intro-oxapampa.mp4       (horizontal, computadoras)
-             images/intro-oxapampa-movil.mp4 (vertical 720x1280, celulares)
+     Videos: images/intro-oxapampa.mp4       (horizontal 2560x1440, computadoras)
+             images/intro-oxapampa-movil.mp4 (vertical 1080x1920, celulares)
+             Origen: toma de dron exportada en 4K; sin audio; H.264
      Fotos de respaldo: images/intro-poster.jpg · intro-poster-movil.jpg
      Se dibuja en un lienzo (canvas): funciona en iPhone, Android y PC.
      Logo:   usa images/logo-blanco.png como molde de las letras
@@ -1573,8 +1574,8 @@ html.intro-activa body{overflow:hidden;}
          Si el celular no deja reproducirlo (p. ej. ahorro de batería), se usa
          la foto fija (poster) y la intro se ve igual. -->
     <video id="introVideo" muted playsinline preload="auto"
-           data-escritorio="images/intro-oxapampa.mp4"      data-poster-escritorio="images/intro-poster.jpg"
-           data-movil="images/intro-oxapampa-movil.mp4"     data-poster-movil="images/intro-poster-movil.jpg"></video>
+           data-escritorio="images/intro-oxapampa.mp4?v=02dic"      data-poster-escritorio="images/intro-poster.jpg?v=02dic"
+           data-movil="images/intro-oxapampa-movil.mp4?v=02dic"     data-poster-movil="images/intro-poster-movil.jpg?v=02dic"></video>
     <script>
       /* Pantalla vertical (celular) → video vertical; horizontal → video normal */
       (function(v){
@@ -3867,6 +3868,6 @@ document.querySelectorAll('.leer-btn').forEach(function(btn){
 })();
 </script>
 
-<script src="mafrox-extras.js?v=27nov-b"></script>
+<script src="mafrox-extras.js?v=02dic"></script>
 </body>
 </html>

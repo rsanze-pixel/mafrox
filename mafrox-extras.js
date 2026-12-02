@@ -1616,6 +1616,7 @@
       var f = fuente();
       if(f && blanco < 1){
         var e = Math.max(W / f.w, H / f.h);
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';   // mejor calidad al estirar el video
         try{ ctx.drawImage(f.el, (W - f.w*e)/2, (H - f.h*e)/2, f.w*e, f.h*e); }catch(err){}
         if(blanco > 0){ ctx.fillStyle = 'rgba(255,255,255,' + blanco + ')'; ctx.fillRect(0, 0, W, H); }
       } else {
