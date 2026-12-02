@@ -269,7 +269,10 @@
     cortes.forEach(function(g){ if(ids.indexOf(g.dataset.corte) < 0) ids.push(g.dataset.corte); });
 
     /* Precarga las fotos de los cortes para que el agrandado sea inmediato */
-    ids.forEach(function(id){ var im = new Image(); im.src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp'; });
+    /* VER_FOTOS: cambia este texto cada vez que reemplaces fotos de cortes
+       (mismo nombre de archivo) para que el navegador cargue las nuevas sin Ctrl+F5. */
+    var VER_FOTOS = '?v=02dic';
+    ids.forEach(function(id){ var im = new Image(); im.src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp' + VER_FOTOS; });
 
     /* Nombres dentro del dibujo
        - Se parten en 1, 2 o 3 líneas para caber en el ancho de su zona (data-max).
@@ -420,7 +423,7 @@
       var tam = Math.min(TAM_PIEZA, z.mw * (innerWidth < 700 ? .42 : .32));
       var x = Math.max(tam / 2 + 8, Math.min(z.mw - tam / 2 - 8, z.x));
       var y = Math.max(tam / 2 + 8, Math.min(z.mh - tam / 2 - 40, z.y));
-      piezaImg.src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp';
+      piezaImg.src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp' + VER_FOTOS;
       piezaTxt.textContent = en ? datos[id].en.nombre : datos[id].es.nombre;
       pieza.classList.add('pieza--visible');
       if(!hayGsap){ pieza.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + tam + 'px;height:' + tam + 'px;opacity:1'; return; }
