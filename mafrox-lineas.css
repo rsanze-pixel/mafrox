@@ -813,7 +813,24 @@ html.intro-animal-activa #mfxWhatsWrap,html.intro-animal-activa .cursor-punto,ht
   box-shadow:0 0 0 5px var(--lima),0 0 0 11px rgba(var(--lima-rgb),.22),0 30px 60px -18px rgba(var(--sombra-verde-rgb),.6);}
 .pieza figcaption{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);white-space:nowrap;
   background:var(--verde-oscuro);color:var(--crema-calida);font:600 15px/1 var(--fuente-texto);letter-spacing:-.01em;padding:10px 16px;border-radius:99px;}
-.pieza figcaption::after{content:" ↓";color:var(--lima);}
+/* "Más detalles": pequeño, debajo del nombre, con un leve movimiento */
+.pieza__mas{position:absolute;left:50%;top:calc(100% + 66px);transform:translateX(-50%);white-space:nowrap;
+  font:600 11px/1 var(--fuente-texto);letter-spacing:.16em;text-transform:uppercase;color:var(--verde);}
+.pieza__mas::after{content:"";display:block;width:8px;height:8px;margin:8px auto 0;border-right:2px solid var(--lima);border-bottom:2px solid var(--lima);
+  transform:rotate(45deg);animation:mfxMas 1.4s ease-in-out infinite;}
+.pieza__mas{animation:mfxMasTxt 1.4s ease-in-out infinite;}
+@keyframes mfxMas{0%,100%{transform:translateY(0) rotate(45deg);}50%{transform:translateY(5px) rotate(45deg);}}
+@keyframes mfxMasTxt{0%,100%{opacity:.75;}50%{opacity:1;}}
+.pieza:hover .pieza__mas{color:var(--verde-oscuro);}
+
+/* ── Burbuja flotante (al pasar el cursor por un corte; solo computadora) ── */
+.burbuja{position:absolute;left:0;top:0;width:150px;height:150px;margin:0;z-index:4;opacity:0;pointer-events:none;
+  display:none;}
+.burbuja--visible{display:block;}
+.burbuja img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;
+  box-shadow:0 0 0 4px var(--lima),0 18px 40px -14px rgba(var(--sombra-verde-rgb),.6);}
+.burbuja figcaption{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;
+  background:var(--verde-oscuro);color:var(--crema-calida);font:600 13px/1 var(--fuente-texto);padding:8px 13px;border-radius:99px;}
 .mapa--elegido .corte:not(.corte--activo) polygon{fill-opacity:.35;}
 .mapa--elegido .etiqueta:not(.corte--activo) text{opacity:.35;}
 
@@ -872,6 +889,7 @@ html.intro-animal-activa #mfxWhatsWrap,html.intro-animal-activa .cursor-punto,ht
   .coccion__det{grid-template-columns:1fr;}
   .metodo{flex:1 1 0;justify-content:center;padding:11px 6px;font-size:13.5px;flex-direction:column;gap:6px;}
   .pieza figcaption{font-size:13px;padding:8px 13px;top:calc(100% + 10px);}
+  .pieza__mas{top:calc(100% + 50px);font-size:10px;}
 }
 
 /* ── Cursor: visible sobre cualquier fondo ──

@@ -60,7 +60,7 @@
 
 <!-- PALETA DE COLORES (compartida con el inicio) y estilos de las líneas -->
 <link rel="stylesheet" href="mafrox-colores.css?v=27nov-c">
-<link rel="stylesheet" href="mafrox-lineas.css?v=27nov-c">
+<link rel="stylesheet" href="mafrox-lineas.css?v=02dic-b">
 <script>
   /* INTRO DEL ANIMAL: se marca antes de pintar la página para que no se vea nada
      detrás. Si algo falla, a los 9 segundos se retira sola (seguro). */
@@ -204,7 +204,10 @@
     <g class="etiqueta" data-corte="pierna"><text x="848.3" y="226.9" data-max="183"></text></g>
     </svg>
     <!-- Foto del corte que se agranda (se llena sola) -->
-    <figure class="pieza" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+    <!-- Burbuja FIJA (al hacer clic): va al lado izquierdo del mapa; "Más detalles" baja a la ficha -->
+    <figure class="pieza" aria-hidden="true"><img alt=""><figcaption></figcaption><span class="pieza__mas" data-es="Más detalles" data-en="More details">Más detalles</span></figure>
+    <!-- Burbuja FLOTANTE (al pasar el cursor): sigue al cursor por su izquierda -->
+    <figure class="burbuja" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
     <p class="mapa__pista"><span class="mapa__pulso" aria-hidden="true"></span><span><span data-es="Toca un corte" data-en="Tap a cut">Toca un corte</span><span class="solo-escritorio" data-es="&nbsp;para ver cómo cocinarlo" data-en="&nbsp;to see how to cook it">&nbsp;para ver cómo cocinarlo</span></span></p>
   </div>
 
@@ -368,7 +371,7 @@ window.MAFROX_CORTES = {
 </footer>
 
 <!-- Efectos de las páginas de líneas + idioma, formulario y WhatsApp -->
-<script src="mafrox-lineas.js?v=02dic"></script>
+<script src="mafrox-lineas.js?v=02dic-b"></script>
 <script src="mafrox-extras.js?v=02dic"></script>
 </body>
 </html>

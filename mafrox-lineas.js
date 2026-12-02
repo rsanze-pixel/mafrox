@@ -417,23 +417,87 @@
       return { x:cx - m.left, y:cy - m.top, w:Math.max(30, Math.min(r.r - r.l, r.b - r.t)), mw:m.width, mh:m.height };
     }
 
-    /* La foto del corte crece desde su zona */
+    /* ═══ BURBUJA FIJA (al hacer clic) ═══
+       Crece desde el corte y se queda al LADO IZQUIERDO del mapa:
+       - Si a la izquierda del dibujo hay espacio libre (pantallas anchas),
+         va afuera del dibujo, centrada en alto.
+       - Si no hay espacio (laptop chica, celular), va dentro del dibujo,
+         en la esquina izquierda.
+       Debajo lleva el nombre y "Más detalles" (clic = baja a la ficha). */
+    function posFija(z){
+      var m = mapa.getBoundingClientRect();
+      var libre = m.left - 40;                       // espacio a la izquierda del mapa
+      if(innerWidth >= 700 && libre >= 170){
+        var t = Math.min(260, libre);
+        return { x: -(t / 2 + 24), y: z.mh * .42, tam: t };
+      }
+      var t2 = Math.min(TAM_PIEZA, z.mw * (innerWidth < 700 ? .3 : .24));
+      return { x: t2 / 2 + 8, y: t2 / 2 + 8, tam: t2 };
+    }
     function mostrarPieza(id){
-      var z = zona(id), en = idioma() === 'en';
-      var tam = Math.min(TAM_PIEZA, z.mw * (innerWidth < 700 ? .42 : .32));
-      var x = Math.max(tam / 2 + 8, Math.min(z.mw - tam / 2 - 8, z.x));
-      var y = Math.max(tam / 2 + 8, Math.min(z.mh - tam / 2 - 40, z.y));
+      var z = zona(id), en = idioma() === 'en', f = posFija(z);
+      var tam = f.tam, x = f.x, y = f.y;
       piezaImg.src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp' + VER_FOTOS;
       piezaTxt.textContent = en ? datos[id].en.nombre : datos[id].es.nombre;
       pieza.classList.add('pieza--visible');
-      if(!hayGsap){ pieza.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + tam + 'px;height:' + tam + 'px;opacity:1'; return; }
+      if(!hayGsap){ pieza.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + tam + 'px;height:' + tam + 'px;opacity:1;transform:translate(-50%,-50%)'; return; }
       gsap.killTweensOf(pieza);
       gsap.set(pieza, { xPercent:-50, yPercent:-50 });   // centrada en su punto
       gsap.fromTo(pieza,
         { left:z.x, top:z.y, width:z.w, height:z.w, opacity:0, rotate:-8 },
         { left:x, top:y, width:tam, height:tam, opacity:1, rotate:0, duration:T_PIEZA, ease:'expo.out' });
-      gsap.fromTo(piezaTxt, { opacity:0, y:10 }, { opacity:1, y:0, duration:.5, delay:T_PIEZA * .5 });
+      gsap.fromTo(pieza.querySelectorAll('figcaption, .pieza__mas'), { opacity:0, y:10 }, { opacity:1, y:0, duration:.5, delay:T_PIEZA * .5, stagger:.12 });
     }
+
+    /* ═══ BURBUJA FLOTANTE (al pasar el cursor; solo computadora) ═══
+       Aparece a la IZQUIERDA del cursor con la foto y el nombre del corte
+       y cambia al pasar a otro corte.
+         TAM_BURBUJA = diámetro de la foto (px)
+         SEP_BURBUJA = separación entre la burbuja y el cursor (px) */
+    var TAM_BURBUJA = 150, SEP_BURBUJA = 26;
+    var burbuja = mapa.querySelector('.burbuja'), bId = null;
+    if(burbuja && hayGsap) gsap.set(burbuja, { xPercent:-50, yPercent:-50 });   // centrada en su punto
+    var conMouse = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+    function moverBurbuja(e){
+      var m = mapa.getBoundingClientRect();
+      var x = e.clientX - m.left - SEP_BURBUJA - TAM_BURBUJA / 2;
+      var y = e.clientY - m.top;
+      if(hayGsap) gsap.to(burbuja, { left:x, top:y, duration:.25, ease:'power3.out', overwrite:'auto' });
+      else { burbuja.style.left = x + 'px'; burbuja.style.top = y + 'px'; }
+    }
+    function verBurbuja(id, e){
+      if(!burbuja) return;
+      if(!id || id === elegido){ ocultarBurbuja(); return; }
+      if(id !== bId){
+        bId = id;
+        var en = idioma() === 'en';
+        burbuja.querySelector('img').src = 'images/lineas/cortes/' + ANIMAL + '-corte-' + id + '.webp' + VER_FOTOS;
+        burbuja.querySelector('figcaption').textContent = en ? datos[id].en.nombre : datos[id].es.nombre;
+        var nueva = !burbuja.classList.contains('burbuja--visible');
+        burbuja.classList.add('burbuja--visible');
+        if(nueva){   // aparece justo al lado del cursor, sin "viajar" desde otro lado
+          var m = mapa.getBoundingClientRect();
+          burbuja.style.left = (e.clientX - m.left - SEP_BURBUJA - TAM_BURBUJA / 2) + 'px';
+          burbuja.style.top = (e.clientY - m.top) + 'px';
+        }
+        if(hayGsap) gsap.fromTo(burbuja, { scale:.8, opacity:0 }, { scale:1, opacity:1, duration:.35, ease:'back.out(1.7)' });
+      }
+      moverBurbuja(e);
+    }
+    function ocultarBurbuja(){
+      if(!burbuja || !burbuja.classList.contains('burbuja--visible')) return;
+      bId = null;
+      if(hayGsap) gsap.to(burbuja, { opacity:0, scale:.85, duration:.2, onComplete:function(){ if(!bId) burbuja.classList.remove('burbuja--visible'); } });
+      else burbuja.classList.remove('burbuja--visible');
+    }
+    if(conMouse && burbuja){
+      svg.addEventListener('mousemove', function(e){
+        var g = e.target.closest && e.target.closest('.corte');
+        verBurbuja(g ? g.dataset.corte : null, e);
+      });
+      svg.addEventListener('mouseleave', ocultarBurbuja);
+    }
+
     function ocultarPieza(id){
       if(!pieza.classList.contains('pieza--visible')) return;
       if(!hayGsap || !id){ pieza.classList.remove('pieza--visible'); return; }
@@ -507,7 +571,7 @@
       var antes = elegido;
       if(antes) ocultarPieza(null);
       elegido = id; metodo = null; marcar();
-      mostrarPieza(id); pintarFicha(true);
+      ocultarBurbuja(); mostrarPieza(id); pintarFicha(true);
       if(window.ScrollTrigger) ScrollTrigger.refresh();
     }
     function soltar(){
