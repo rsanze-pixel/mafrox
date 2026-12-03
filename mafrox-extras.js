@@ -768,7 +768,7 @@
   /* CORREO QUE RECIBE LOS MENSAJES DEL FORMULARIO.
      Para cambiarlo, edita esta línea. Si quieres una copia a otra
      dirección, escríbela en DESTINO_CC; déjalo vacío ('') si no quieres copia. */
-  var DESTINO = 'fserna@mafrox.com';
+  var DESTINO = 'fserna@mafrox.com.pe';
   var DESTINO_CC = 'erika.garayar@mafrox.com.pe';
 
   /* CLAVE DE WEB3FORMS — es la que hace que el correo llegue de verdad.
