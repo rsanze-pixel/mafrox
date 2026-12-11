@@ -4,7 +4,9 @@
      que no existe en mafrox.com.pe (ej. mafrox.com.pe/xyz).
      · Todas las rutas empiezan con "/" porque esta página puede
        aparecer en cualquier carpeta del sitio.
-     · Imagen: images/404-toro.webp (silueta con fondo transparente).
+     · Imagen en 3 capas transparentes del mismo tamaño, apiladas:
+       images/404-suelo.webp (línea, quieta), 404-toro.webp y
+       404-conejo.webp (cada una con su propia animación).
      · Existe también 404.shtml con el mismo contenido: es el nombre
        que usa cPanel por defecto. Si cambias una, cambia la otra.
      ============================================================ -->
@@ -39,19 +41,35 @@
       text-align:center; padding:0 5vw 8vh;
     }
 
-    /* La silueta: ocupa hasta 720 px de ancho y se achica en celular */
-    .silueta{ width:min(720px,90vw); height:auto; display:block; }
+    /* ESCENA: contenedor de las 3 capas. Ancho máx. 504 px
+       (30% menos que antes). Las capas se apilan una encima de otra. */
+    .escena{ position:relative; width:min(504px,80vw); aspect-ratio:1164/482; }
+    .escena img{ position:absolute; inset:0; width:100%; height:100%; display:block; }
 
-    /* Animación suave de entrada (se desactiva si el usuario la bloquea) */
-    .silueta,h1,p,.boton{ animation:entra .8s cubic-bezier(.2,.7,.2,1) both; }
-    h1{ animation-delay:.15s } p{ animation-delay:.25s } .boton{ animation-delay:.35s }
+    /* CONEJO: corre rebotando rápido y se adelanta/retrocede un poco */
+    .conejo{ animation:huye 1.6s ease-in-out infinite; }
+    .conejo-rebote{ animation:rebote .32s ease-in-out infinite alternate; }
+    @keyframes huye{ 0%,100%{ translate:0 0; } 50%{ translate:-4% 0; } }
+    @keyframes rebote{ from{ transform:translateY(0) rotate(0); } to{ transform:translateY(-5%) rotate(-3deg); } }
+
+    /* TORO: galopa (se mece sobre las patas traseras) y persigue al conejo,
+       con un pequeño retraso respecto a él */
+    .toro{ animation:persigue 1.6s ease-in-out infinite; animation-delay:-.25s; }
+    .toro-galope{ transform-origin:88% 96%; animation:galope .5s ease-in-out infinite alternate; }
+    @keyframes persigue{ 0%,100%{ translate:0 0; } 50%{ translate:-3% 0; } }
+    @keyframes galope{ from{ transform:rotate(0); } to{ transform:rotate(-2.5deg) translateY(-1.5%); } }
+
+    /* Entrada suave de textos y botón */
+    .escena,.pre,h1,.boton{ animation-name:entra; animation-duration:.8s; animation-timing-function:cubic-bezier(.2,.7,.2,1); animation-fill-mode:both; }
+    .pre{ animation-delay:.15s } h1{ animation-delay:.25s } .boton{ animation-delay:.35s }
     @keyframes entra{ from{ opacity:0; transform:translateY(16px); } }
+    /* Si el visitante pide "menos movimiento" en su equipo, todo queda quieto */
     @media (prefers-reduced-motion:reduce){ *{ animation:none!important; } }
 
-    /* Mensaje principal */
-    h1{ font-size:clamp(34px,6vw,64px); font-weight:700; line-height:1.05; margin:28px 0 8px; }
-    /* Mensaje secundario */
-    p{ font-size:clamp(17px,2vw,20px); margin:0 0 28px; opacity:.75; }
+    /* "What's up, doc?": frase de arriba, más pequeña */
+    .pre{ font-size:clamp(20px,2.4vw,26px); font-weight:600; margin:28px 0 6px; opacity:.75; }
+    /* "No encontré la URL": mensaje principal, el más grande */
+    h1{ font-size:clamp(38px,6.5vw,68px); font-weight:700; line-height:1.05; margin:0 0 28px; }
 
     /* Botón para volver al inicio */
     .boton{
@@ -68,12 +86,17 @@
   </header>
 
   <main>
-    <!-- IMAGEN CENTRAL -->
-    <img class="silueta" src="/images/404-toro.webp" alt="Un toro persigue a un conejo" width="1164" height="482">
+    <!-- IMAGEN CENTRAL ANIMADA (3 capas). Cada capa va dentro de un div
+         con un movimiento, y la imagen tiene un segundo movimiento. -->
+    <div class="escena" role="img" aria-label="Un toro persigue a un conejo">
+      <img src="/images/404-suelo.webp" alt="">
+      <div class="toro" style="position:absolute;inset:0"><img class="toro-galope" src="/images/404-toro.webp" alt=""></div>
+      <div class="conejo" style="position:absolute;inset:0"><img class="conejo-rebote" src="/images/404-conejo.webp" alt=""></div>
+    </div>
 
     <!-- TEXTOS: cámbialos aquí -->
-    <h1>What's up, doc?</h1>
-    <p>No encontré la URL</p>
+    <p class="pre">What's up, doc?</p>
+    <h1>No encontré la URL</h1>
 
     <a class="boton" href="/">Volver al inicio</a>
   </main>
